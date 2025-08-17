@@ -4,6 +4,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 /**
  * 服务新增更新
  *
@@ -26,5 +28,9 @@ public class ServeUpsertReqDTO {
     @ApiModelProperty(value = "区域id", required = true)
     private Long regionId;
 
-
+    /**
+     * 价格
+     */
+    @ApiModelProperty(value = "价格", required = true)
+    private BigDecimal price;
 }

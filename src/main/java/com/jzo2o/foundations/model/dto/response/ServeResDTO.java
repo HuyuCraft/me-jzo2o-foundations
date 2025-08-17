@@ -1,5 +1,6 @@
 package com.jzo2o.foundations.model.dto.response;
 
+import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
@@ -7,13 +8,14 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * 区域服务项响应类
- */
-
-
+ * 服务响应值
+ *
+ * @author itcast
+ * @create 2023/7/4 11:53
+ **/
 @Data
+@ApiModel("服务响应值")
 public class ServeResDTO {
-
     /**
      * 主键
      */
@@ -85,6 +87,4 @@ public class ServeResDTO {
      */
     @ApiModelProperty("更新时间")
     private LocalDateTime updateTime;
-
-
 }

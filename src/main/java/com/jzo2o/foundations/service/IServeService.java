@@ -12,29 +12,30 @@ import java.util.List;
 
 /**
  * <p>
- * 服务表 服务类
+ * 服务类
  * </p>
  *
  * @author itcast
  * @since 2023-07-03
  */
 public interface IServeService extends IService<Serve> {
+
     /**
-     * 分页查询
-     *
+     * 分页查询服务列表
      * @param servePageQueryReqDTO 查询条件
      * @return 分页结果
      */
     PageResult<ServeResDTO> page(ServePageQueryReqDTO servePageQueryReqDTO);
 
     /**
-     * 区域服务批量新增
-     * @param serveUpsertReqDTOList
+     * 批量新增
+     *
+     * @param serveUpsertReqDTOList 批量新增数据
      */
-    void add(List<ServeUpsertReqDTO> serveUpsertReqDTOList);
+    void batchAdd(List<ServeUpsertReqDTO> serveUpsertReqDTOList);
 
     /**
-     * 区域服务价格修改
+     * 服务价格修改
      *
      * @param id    服务id
      * @param price 价格
@@ -43,25 +44,26 @@ public interface IServeService extends IService<Serve> {
     Serve update(Long id, BigDecimal price);
 
     /**
-     * 区域服务上架
+     * 删除服务
+     *
+     * @param id 服务id
+     */
+    void deleteById(Long id);
+
+    /**
+     * 上架
      *
      * @param id         服务id
      */
     Serve onSale(Long id);
 
     /**
-     * 区域服务下架
+     * 下架
      *
      * @param id         服务id
      */
-    void offSale(Long id);
+    Serve offSale(Long id);
 
-    /**
-     * 区域服务删除
-     *
-     * @param id         服务id
-     */
-    void deleteById(Long id);
     /**
      * 服务设置热门/取消
      *
@@ -70,14 +72,6 @@ public interface IServeService extends IService<Serve> {
      */
     void changeHotStatus(Long id, Integer flag);
 
-    /**
-     * 根据服务项id和售卖状态查询关联服务数量
-     *
-     * @param  serveItemId  服务项id
-     * @param saleStatus 售卖状态，0：草稿，1下架，2上架。可传null，即查询所有状态
-     * @return 服务数量
-     */
-    long queryServeCountByServeItemIdAndSaleStatus(Long serveItemId, Integer saleStatus);
 
     /**
      * 根据区域id和售卖状态查询关联服务数量
@@ -87,5 +81,14 @@ public interface IServeService extends IService<Serve> {
      * @return 服务数量
      */
     long queryServeCountByRegionIdAndSaleStatus(Long regionId, Integer saleStatus);
+
+    /**
+     * 根据服务项id和售卖状态查询关联服务数量
+     *
+     * @param  serveItemId  服务项id
+     * @param saleStatus 售卖状态，0：草稿，1下架，2上架。可传null，即查询所有状态
+     * @return 服务数量
+     */
+    long queryServeCountByServeItemIdAndSaleStatus(Long serveItemId, Integer saleStatus);
 
 }

@@ -6,14 +6,14 @@ import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
- * 区域服务分页查询类
+ * 服务分页查询类
  *
  * @author itcast
  * @create 2023/7/4 12:43
  **/
 @Data
-@ApiModel("区域服务分页查询类")
+@ApiModel("服务分页查询类")
 public class ServePageQueryReqDTO extends PageQueryDTO {
-    @ApiModelProperty(value = "区域id",required = true)
+    @ApiModelProperty(value = "区域id", required = true)
     private Long regionId;
 }
