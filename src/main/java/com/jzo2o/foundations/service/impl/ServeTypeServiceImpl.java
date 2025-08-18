@@ -1,6 +1,7 @@
 package com.jzo2o.foundations.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -12,21 +13,25 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.jzo2o.api.foundations.dto.response.ServeTypeSimpleResDTO;
 import com.jzo2o.common.expcetions.ForbiddenOperationException;
 import com.jzo2o.common.model.PageResult;
+import com.jzo2o.foundations.constants.RedisConstants;
 import com.jzo2o.foundations.enums.FoundationStatusEnum;
 import com.jzo2o.foundations.mapper.ServeTypeMapper;
 import com.jzo2o.foundations.model.domain.ServeType;
 import com.jzo2o.foundations.model.dto.request.ServeSyncUpdateReqDTO;
 import com.jzo2o.foundations.model.dto.request.ServeTypePageQueryReqDTO;
 import com.jzo2o.foundations.model.dto.request.ServeTypeUpsertReqDTO;
+import com.jzo2o.foundations.model.dto.response.ServeTypeListArrayDTO;
 import com.jzo2o.foundations.model.dto.response.ServeTypeResDTO;
 import com.jzo2o.foundations.service.IServeItemService;
 import com.jzo2o.foundations.service.IServeSyncService;
 import com.jzo2o.foundations.service.IServeTypeService;
 import com.jzo2o.mysql.utils.PageUtils;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -41,6 +46,8 @@ public class ServeTypeServiceImpl extends ServiceImpl<ServeTypeMapper, ServeType
     private IServeItemService serveItemService;
     @Resource
     private IServeSyncService serveSyncService;
+    @Resource
+    private ServeTypeMapper serveTypeMapper;
 
     /**
      * 服务类型新增
@@ -191,5 +198,25 @@ public class ServeTypeServiceImpl extends ServiceImpl<ServeTypeMapper, ServeType
                 .orderByDesc(ServeType::getUpdateTime);
         List<ServeType> serveTypeList = baseMapper.selectList(queryWrapper);
         return BeanUtil.copyToList(serveTypeList, ServeTypeSimpleResDTO.class);
+    }
+
+    /**
+     * 根据区域id查询服务类型列表
+     *
+     * @param regionId 区域id
+     * @return 服务类型列表
+     */
+    @Override
+    @Cacheable(value = RedisConstants.CacheName.SERVE_TYPE, key = "#regionId",cacheManager = RedisConstants.CacheManager.FOREVER)
+    public List<ServeTypeListArrayDTO> queryServeTypeListByRegionId(Long regionId) {
+        if (ObjectUtil.isNull(regionId)){
+            throw new ForbiddenOperationException("区域id不能为空");
+        }
+        List<ServeTypeListArrayDTO> serveTypeListArrayDTOS = serveTypeMapper.queryServeTypeListByRegionId(regionId);
+        if (CollUtil.isEmpty(serveTypeListArrayDTOS)){
+            //返回一个空集合
+            return Collections.emptyList();
+        }
+        return serveTypeListArrayDTOS;
     }
 }

@@ -24,7 +24,7 @@ import java.util.List;
  * @since 2023-07-03
  */
 @Validated
-@RestController("consumerServeController")
+@RestController("consumerFirstPageServeController")
 @RequestMapping("/customer/serve")
 @Api(tags = "用户端 - 首页服务查询接口")
 public class FirstPageServeController {

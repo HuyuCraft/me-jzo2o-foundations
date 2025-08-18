@@ -2,4 +2,23 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jzo2o.foundations.mapper.ServeTypeMapper">
 
+    <!--根据区域id查询类型列表-->
+    <select id="queryServeTypeListByRegionId" resultMap="ServeTypeListMap">
+        SELECT st.id ,st.img,st.sort_num,st.`name`
+        FROM serve_type st
+        WHERE EXISTS (
+            SELECT 1
+            FROM serve_item si
+                     JOIN serve s ON si.id = s.serve_item_id
+            WHERE st.id = si.serve_type_id
+              AND s.region_id = #{regionId}
+        ) ORDER BY st.sort_num
+    </select>
+    
+    <resultMap id="ServeTypeListMap" type="com.jzo2o.foundations.model.dto.response.ServeTypeListArrayDTO" >
+        <id property="serveTypeId" column="id" />
+        <result property="serveTypeName" column="name" />
+        <result property="serveTypeImg" column="img" />
+        <result property="serveTypeSortNum" column="sort_num" />
+    </resultMap>
 </mapper>

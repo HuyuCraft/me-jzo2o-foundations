@@ -1,8 +1,10 @@
 package com.jzo2o.foundations.mapper;
 
-import com.jzo2o.foundations.model.domain.ServeType;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import org.apache.ibatis.annotations.Mapper;
+import com.jzo2o.foundations.model.domain.ServeType;
+import com.jzo2o.foundations.model.dto.response.ServeTypeListArrayDTO;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,4 +15,7 @@ import org.apache.ibatis.annotations.Mapper;
  * @since 2023-07-03
  */
 public interface ServeTypeMapper extends BaseMapper<ServeType> {
+
+
+    List<ServeTypeListArrayDTO> queryServeTypeListByRegionId(Long regionId);
 }
