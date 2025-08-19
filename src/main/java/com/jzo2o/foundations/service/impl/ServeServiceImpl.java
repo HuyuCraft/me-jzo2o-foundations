@@ -90,6 +90,7 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
 
     @Override
     @Transactional
+    @CachePut(value = RedisConstants.CacheName.SERVE, key = "#id", cacheManager = RedisConstants.CacheManager.ONE_DAY)
     public Serve update(Long id, BigDecimal price) {
         //1.更新服务价格
         LambdaUpdateWrapper<Serve> updateWrapper = Wrappers.<Serve>lambdaUpdate()
@@ -116,6 +117,11 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
         baseMapper.deleteById(id);
     }
 
+    /**
+     * 上架
+     * @param id         服务id
+     * @return
+     */
     @Override
     @Transactional
     //cacheManager指定缓存管理器，默认使用spring.cache.cache-manager指定的缓存管理器
@@ -222,7 +228,12 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
         return baseMapper.selectCount(queryWrapper);
     }
 
-    @Cacheable(value = RedisConstants.CacheName.SERVE, key = "#id")//redis key:JZ_CACHE:SERVE_RECORD::123
+    /**
+     * 查询服务详情
+     * @param id 对应serve表的主键
+     * @return
+     */
+    @Cacheable(value = RedisConstants.CacheName.SERVE, key = "#id", cacheManager = RedisConstants.CacheManager.ONE_DAY)//redis key:JZ_CACHE:SERVE_RECORD::123
     @Override
     public Serve queryServeByIdCache(Long id) {
         return getById(id);

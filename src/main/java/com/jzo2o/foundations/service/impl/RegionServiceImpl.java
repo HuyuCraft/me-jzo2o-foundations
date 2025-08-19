@@ -148,6 +148,7 @@ public class RegionServiceImpl extends ServiceImpl<RegionMapper, Region> impleme
      */
     @Override
     @CacheEvict(value = RedisConstants.CacheName.JZ_CACHE, key = "'ACTIVE_REGIONS'")
+    @Transactional
     public void active(Long id) {
         //区域信息
         Region region = baseMapper.selectById(id);
@@ -181,9 +182,12 @@ public class RegionServiceImpl extends ServiceImpl<RegionMapper, Region> impleme
      */
     @Caching(evict = {
             @CacheEvict(value = RedisConstants.CacheName.JZ_CACHE, key = "'ACTIVE_REGIONS'"),
-            @CacheEvict(value = RedisConstants.CacheName.SERVE_ICON, key = "#id")
+            @CacheEvict(value = RedisConstants.CacheName.SERVE_ICON, key = "#id"),
+            @CacheEvict(value = RedisConstants.CacheName.SERVE_TYPE, key = "#id"),
+            @CacheEvict(value = RedisConstants.CacheName.HOT_SERVE, key = "#id")
             //删除其他缓存 todo
     })
+    @Transactional
     @Override
     public void deactivate(Long id) {
         //区域信息

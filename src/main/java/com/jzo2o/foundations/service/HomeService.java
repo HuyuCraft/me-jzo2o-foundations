@@ -1,5 +1,6 @@
 package com.jzo2o.foundations.service;
 
+import com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO;
 import com.jzo2o.foundations.model.dto.response.ServeCategoryResDTO;
 
 import java.util.List;
@@ -18,4 +19,19 @@ public interface HomeService {
      * @return 服务图标列表
      */
     List<ServeCategoryResDTO> queryServeIconCategoryByRegionIdCache(Long regionId);
+
+
+    /**
+     * 根据区域id获取热门服务列表
+     * @param regionId
+     * @return
+     */
+    List<ServeAggregationSimpleResDTO> queryhotServeListByRegionIdCache(Long regionId);
+
+    /**
+     *  服务详情
+     * @param id
+     * @return
+     */
+    ServeAggregationSimpleResDTO serveDetail(Long id);
 }

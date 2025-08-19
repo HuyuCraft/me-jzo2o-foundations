@@ -27,6 +27,7 @@ import com.jzo2o.foundations.service.IServeSyncService;
 import com.jzo2o.mysql.utils.PageHelperUtils;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -77,6 +78,7 @@ public class ServeItemServiceImpl extends ServiceImpl<ServeItemMapper, ServeItem
      * @return 服务项
      */
     @Override
+    @Transactional
     @CachePut(value = RedisConstants.CacheName.SERVE_ITEM, key = "#id", unless = "#result.activeStatus != 2", cacheManager = RedisConstants.CacheManager.ONE_DAY)
     public ServeItem update(Long id, ServeItemUpsertReqDTO serveItemUpsertReqDTO) {
         //1.更新服务项
@@ -258,4 +260,17 @@ public class ServeItemServiceImpl extends ServiceImpl<ServeItemMapper, ServeItem
     public List<ServeTypeCategoryResDTO> queryActiveServeItemCategory() {
         return baseMapper.queryActiveServeItemCategory();
     }
+
+
+    /**
+     * 根据服务id查询服务项
+     * @param id
+     * @return
+     */
+    @Override
+    @Cacheable(value = RedisConstants.CacheName.SERVE_ITEM, key = "#id", cacheManager = RedisConstants.CacheManager.ONE_DAY)
+    public ServeItem queryServeItemByServeId(Long id) {
+        return getById(id);
+    }
+
 }

@@ -2,6 +2,7 @@ package com.jzo2o.foundations.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.jzo2o.foundations.model.domain.Serve;
+import com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO;
 import com.jzo2o.foundations.model.dto.response.ServeCategoryResDTO;
 import com.jzo2o.foundations.model.dto.response.ServeResDTO;
 import org.apache.ibatis.annotations.Param;
@@ -29,4 +30,9 @@ public interface ServeMapper extends BaseMapper<Serve> {
      * @return
      */
     List<ServeCategoryResDTO> findServeIconCategoryByRegionId (@Param("regionId") Long regionId);
+
+    /**
+     * 热门服务列表查询
+     */
+    List<ServeAggregationSimpleResDTO> queryHotServeListByRegionId (@Param("regionId") Long regionId);
 }

@@ -12,6 +12,7 @@
                      JOIN serve s ON si.id = s.serve_item_id
             WHERE st.id = si.serve_type_id
               AND s.region_id = #{regionId}
+              AND s.sale_status = 2
         ) ORDER BY st.sort_num
     </select>
     

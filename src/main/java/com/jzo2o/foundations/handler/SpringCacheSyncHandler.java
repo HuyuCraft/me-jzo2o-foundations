@@ -2,8 +2,10 @@ package com.jzo2o.foundations.handler;
 
 import com.jzo2o.api.foundations.dto.response.RegionSimpleResDTO;
 import com.jzo2o.foundations.constants.RedisConstants;
+import com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO;
 import com.jzo2o.foundations.service.HomeService;
 import com.jzo2o.foundations.service.IRegionService;
+import com.jzo2o.foundations.service.IServeTypeService;
 import com.xxl.job.core.handler.annotation.XxlJob;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -29,6 +31,9 @@ public class SpringCacheSyncHandler {
 
     @Resource
     private HomeService homeService;
+
+    @Resource
+    private IServeTypeService serveTypeService;
     /**
      * 已启用区域缓存更新
      * 每日凌晨1点执行
@@ -52,10 +57,47 @@ public class SpringCacheSyncHandler {
             Long id = regionSimpleResDTO.getId();
             //删除缓存
             redisTemplate.delete(RedisConstants.CacheName.SERVE_ICON + "::" + id);
+            //更新区域下的服务图标缓存
             homeService.queryServeIconCategoryByRegionIdCache(id);
+        }
+        //更新区域下的服务类型缓存
+        for (RegionSimpleResDTO regionSimpleResDTO : regionSimpleResDTOS) {
+            //获取id
+            Long id = regionSimpleResDTO.getId();
+            //删除缓存
+            redisTemplate.delete(RedisConstants.CacheName.SERVE_TYPE + "::" + id);
+            //更新区域下的服务图标缓存
+            serveTypeService.queryServeTypeListByRegionId(id);
+        }
+
+        //更新区域下热门服务缓存
+        for (RegionSimpleResDTO regionSimpleResDTO : regionSimpleResDTOS) {
+            //获取id
+            Long id = regionSimpleResDTO.getId();
+            //删除缓存
+            redisTemplate.delete(RedisConstants.CacheName.HOT_SERVE + "::" + id);
+            //更新区域下热门服务缓存
+            homeService.queryhotServeListByRegionIdCache(id);
+        }
+
+        //更新热门服务的服务项信息和服务信息
+        for (RegionSimpleResDTO regionSimpleResDTO : regionSimpleResDTOS){
+            Long id = regionSimpleResDTO.getId();
+            List<ServeAggregationSimpleResDTO> serveAggregationSimpleResDTOS = homeService.queryhotServeListByRegionIdCache(id);
+            for (ServeAggregationSimpleResDTO serveAggregationSimpleResDTO : serveAggregationSimpleResDTOS) {
+                Long serveItemId = serveAggregationSimpleResDTO.getServeItemId();
+                Long serveId = serveAggregationSimpleResDTO.getId();
+                redisTemplate.delete(RedisConstants.CacheName.SERVE + "::" + serveId);
+                redisTemplate.delete(RedisConstants.CacheName.SERVE_ITEM + "::" + serveItemId);
+                homeService.serveDetail(serveId);
+            }
 
         }
-        //更新首页服务区域列表
+
+
+
+
+
     }
 
 

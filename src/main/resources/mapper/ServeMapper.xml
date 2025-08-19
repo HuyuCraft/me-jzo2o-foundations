@@ -68,4 +68,15 @@
         </collection>
     </resultMap>
 
+    <!--热门服务列表查询-->
+    <select id="queryHotServeListByRegionId" resultType="com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO">
+        SELECT s.id , s.city_code , s.serve_item_id ,si.`name` serve_item_name,
+               s.price ,si.img serve_item_img ,si.detail_img ,si.unit
+        FROM serve s LEFT JOIN serve_item si
+                               ON s.serve_item_id = si.id
+        WHERE s.region_id = #{regionId}
+          AND s.is_hot = 1
+          AND s.sale_status = 2
+        ORDER BY s.update_time DESC
+    </select>
 </mapper>
